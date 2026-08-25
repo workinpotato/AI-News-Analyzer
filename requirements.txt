@@ -1,0 +1,5 @@
+flask
+spacy
+textblob
+transformers<5
+torch

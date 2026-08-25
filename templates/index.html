@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI News Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+   <div class="container">
+
+    <div class="header">
+        <h1>📰 AI News Analyzer</h1>
+        <p>Summarization • Sentiment • Keywords • Named Entity Recognition • Question Answering</p>
+    </div>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <textarea
+                name="article"
+                placeholder="Paste your news article here..."
+                required></textarea>
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Ask a question about the article (optional)">
+
+            <button type="submit">
+                🚀 Analyze Article
+            </button>
+
+        </form>
+
+    </div>
+
+{% if summary %}
+
+<div class="section">
+<h2>📄 Summary</h2>
+<div class="result">{{ summary }}</div>
+</div>
+
+<div class="section">
+<h2>😊 Sentiment</h2>
+<div class="result">{{ sentiment }}</div>
+</div>
+
+<div class="section">
+<h2>🔑 Keywords</h2>
+<div class="result">
+{% for word in keywords %}
+• {{ word }}<br>
+{% endfor %}
+</div>
+</div>
+
+<div class="section">
+<h2>🏢 Named Entities</h2>
+<div class="result">
+{% for entity in entities %}
+• {{ entity }}<br>
+{% endfor %}
+</div>
+</div>
+
+<div class="section">
+<h2>❓ Answer</h2>
+<div class="result">
+{{ answer }}
+</div>
+</div>
+
+{% endif %}
+
+<div class="footer">
+Built with ❤️ using Flask, spaCy and NLP
+</div>
+
+</div>

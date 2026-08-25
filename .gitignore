@@ -1,0 +1,12 @@
+# Local environment and secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Tooling and operating-system files
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
